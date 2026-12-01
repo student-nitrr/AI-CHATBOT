@@ -8,30 +8,27 @@ APP_CSS = """
     [data-testid="stSidebar"] [data-testid="stRadio"] label { padding: .48rem .65rem; border-radius: 10px; }
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background: #263244; }
 
-    /* Keep text readable inside the light provider selectbox on the dark sidebar. */
-    [data-testid="stSidebar"] [data-baseweb="select"] > div {
+    /* Provider dropdown: keep the control light and its selected value dark/readable. */
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {
         background: #ffffff !important;
         border-color: #d7deea !important;
     }
-    /* Force the selected provider label (e.g. Auto Mode) to use dark,
-       fully opaque text. Streamlit/BaseWeb can apply its own muted value colour. */
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"],
     [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] *,
-    [data-testid="stSidebar"] [data-baseweb="select"] input,
-    [data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
-    [data-testid="stSidebar"] [data-baseweb="select"] [aria-selected="true"],
-    [data-testid="stSidebar"] [data-baseweb="select"] div[class*="singleValue"] {
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input,
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [aria-selected="true"],
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"],
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [class*="ValueContainer"] {
         color: #172033 !important;
         -webkit-text-fill-color: #172033 !important;
         opacity: 1 !important;
     }
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] div[class*="singleValue"] {
-        color: #172033 !important;
-        -webkit-text-fill-color: #172033 !important;
-        opacity: 1 !important;
-    }
+    /* Keep the opened option list readable as well. */
     [data-testid="stSidebar"] [data-baseweb="popover"],
     [data-testid="stSidebar"] [data-baseweb="popover"] * {
         color: #172033 !important;
+        -webkit-text-fill-color: #172033 !important;
     }
     [data-testid="stSidebar"] [data-testid="stAlert"] p {
         color: inherit !important;
