@@ -13,16 +13,19 @@ APP_CSS = """
         background: #ffffff !important;
         border-color: #d7deea !important;
     }
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"],
+    /* Streamlit versions use different internal BaseWeb nodes for the value text.
+       Apply the readable color to every node inside the provider control. */
     [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] *,
     [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input,
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [aria-selected="true"],
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"],
-    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [class*="ValueContainer"] {
-        color: #172033 !important;
-        -webkit-text-fill-color: #172033 !important;
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] svg {
+        color: #111827 !important;
+        -webkit-text-fill-color: #111827 !important;
+        fill: #111827 !important;
         opacity: 1 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] {
+        color: #111827 !important;
+        -webkit-text-fill-color: #111827 !important;
     }
     /* Keep the opened option list readable as well. */
     [data-testid="stSidebar"] [data-baseweb="popover"],
@@ -30,8 +33,11 @@ APP_CSS = """
         color: #172033 !important;
         -webkit-text-fill-color: #172033 !important;
     }
-    [data-testid="stSidebar"] [data-testid="stAlert"] p {
-        color: inherit !important;
+    /* Sidebar status messages sit on pale success/info/warning backgrounds. */
+    [data-testid="stSidebar"] [data-testid="stAlert"],
+    [data-testid="stSidebar"] [data-testid="stAlert"] * {
+        color: #172033 !important;
+        -webkit-text-fill-color: #172033 !important;
     }
     .block-container { max-width: 1220px; padding-top: 2.1rem; padding-bottom: 3rem; }
     .brand-lockup { display:flex; align-items:center; gap:.75rem; padding:.6rem 0 1rem; }
